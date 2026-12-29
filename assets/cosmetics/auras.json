@@ -1,0 +1,42 @@
+[
+ {
+  "id": "flames",
+  "name": "Flammen"
+ },
+ {
+  "id": "souls",
+  "name": "Seelenfeuer"
+ },
+ {
+  "id": "shadow",
+  "name": "Dunkler Rauch"
+ },
+ {
+  "id": "circle",
+  "name": "Magischer Kreis"
+ },
+ {
+  "id": "lightning",
+  "name": "Blitze"
+ },
+ {
+  "id": "stars",
+  "name": "Sterne"
+ },
+ {
+  "id": "hearts",
+  "name": "Herzen"
+ },
+ {
+  "id": "blossoms",
+  "name": "Kirschblüten"
+ },
+ {
+  "id": "snow",
+  "name": "Schnee"
+ },
+ {
+  "id": "fireflies",
+  "name": "Glühwürmchen"
+ }
+]
