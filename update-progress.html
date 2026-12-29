@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shadow Client Update</title>
+  <script>if (/Windows/.test(navigator.userAgent)) document.documentElement.classList.add("windows")</script>
+  <link href="assets/fonts/fonts.css" rel="stylesheet">
+  <style>
+    .windows body,.windows button{font-family:"Shadow Sans","Shadow Emoji","Segoe UI",sans-serif!important}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden}
+    body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% -20%,#1b2a3d 0%,#0c121c 58%,#080c12 100%);color:#edf3fb;font:13px system-ui,-apple-system,Segoe UI,sans-serif;-webkit-user-select:none;user-select:none}
+    .window{width:100%;height:100%;padding:24px 30px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;border:1px solid rgba(142,173,211,.12);border-radius:13px}
+    .brand{display:flex;align-items:center;gap:13px}
+    .brand img{width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 5px 16px rgba(65,132,220,.25))}
+    .name{font-size:19px;font-weight:750;letter-spacing:.4px}
+    .sub{color:#9eafc4;font-size:11px;margin-top:3px}
+    .progress-wrap{width:100%;margin-top:5px}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#afbdd0;font-size:11px}
+    #percent{font-variant-numeric:tabular-nums;color:#eef5ff;font-weight:700}
+    .track{height:9px;width:100%;border-radius:99px;background:#202b3a;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.55)}
+    #bar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#4288f3,#8bb9ff);box-shadow:0 0 15px rgba(76,143,244,.42);transition:width .18s ease}
+    .actions{display:none;gap:8px;margin-top:2px;align-items:center;justify-content:center}
+    .actions button{padding:7px 14px;border:1px solid #45546a;border-radius:7px;color:#dce8f7;background:#1b2635;font:600 11px system-ui;cursor:pointer}
+    .actions button:hover{background:#26364b}
+    #fileAction{display:none}
+  </style>
+</head>
+<body>
+  <main class="window">
+    <div class="brand">
+      <img src="./app-icon/icon.png" alt="Shadow Client Logo">
+      <div><div class="name">Shadow Client</div><div class="sub">Launcher-Update</div></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="meta"><span id="status">Update wird vorbereitet …</span><span id="percent">0%</span></div>
+      <div class="track"><div id="bar"></div></div>
+    </div>
+    <div class="actions" id="actions">
+      <button id="fileAction" type="button">Datei im Ordner anzeigen</button>
+      <button id="closeAction" type="button">Zurück zum Launcher</button>
+    </div>
+  </main>
+  <script>
+    const statusEl = document.getElementById('status');
+    const percentEl = document.getElementById('percent');
+    const barEl = document.getElementById('bar');
+    const actions = document.getElementById('actions');
+    const fileAction = document.getElementById('fileAction');
+    const closeAction = document.getElementById('closeAction');
+    function render(info = {}) {
+      const percent = Math.max(0, Math.min(100, Math.round(Number(info.percent) || 0)));
+      const isDownloadedFile = info.state === 'downloaded_file';
+      if (info.state === 'downloading') statusEl.textContent = 'Datei wird heruntergeladen …';
+      else if (info.state === 'downloaded' || info.state === 'installing') statusEl.textContent = 'Update wird installiert …';
+      else if (info.state === 'restarting') statusEl.textContent = 'Shadow Client wird neu gestartet …';
+      else if (isDownloadedFile) statusEl.textContent = info.message || `Download abgeschlossen: ${info.fileName || 'Datei'}`;
+      else if (info.state === 'error') statusEl.textContent = info.message || 'Update fehlgeschlagen.';
+      else statusEl.textContent = info.message || 'Update wird vorbereitet …';
+      percentEl.textContent = percent + '%';
+      barEl.style.width = percent + '%';
+      if (['downloaded', 'downloaded_file', 'installing', 'restarting'].includes(info.state)) {
+        percentEl.textContent = '100%';
+        barEl.style.width = '100%';
+      }
+      actions.style.display = ['downloaded_file', 'error'].includes(info.state) ? 'flex' : 'none';
+      fileAction.style.display = isDownloadedFile ? 'inline-block' : 'none';
+    }
+    window.shadowAPI.on('app-update-status', (_event, info) => render(info));
+    window.shadowAPI.invoke('get-app-update-status').then(render).catch(() => {});
+    fileAction.addEventListener('click', () => window.shadowAPI.invoke('reveal-downloaded-update'));
+    closeAction.addEventListener('click', () => window.shadowAPI.invoke('close-update-progress'));
+  </script>
+</body>
+</html>

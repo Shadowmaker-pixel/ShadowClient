@@ -1,0 +1,32 @@
+# Shadow Client v2.0.0 (Mod 2.31.0)
+
+- **Neue Versionsnummer:** Der Launcher heißt jetzt 2.0.0. Die Funktionen sind dieselben wie in v1.6.65.
+- **NeoForge:** Neuer Loader neben Vanilla, Fabric und Forge, für alle Versionen von 1.20.1 bis 26.4.1. Mods und Modpacks von Modrinth, Updates, Import und Export gehen auch damit. Der erste Start einer Version dauert länger, weil NeoForge sich dabei einrichtet. Für manche Versionen gibt es NeoForge nur als Beta. Die Shadow-Client-Mod läuft weiter nur mit Fabric.
+- **Jetzt auch für Windows:** Es gibt ein Setup für Windows 10 und 11 (64 Bit) mit denselben Funktionen wie unter Linux: alle Versionen, die ganze Mod, Cosmetics, eigene Server, Hytale und Updates. Java holt der Launcher selbst. „Musik“ und die Anzeige der Grafikkarte in den Systemwerten gehen jetzt auch unter Windows.
+- **Windows: scharfe Schrift:** Der Launcher bringt seine Schrift jetzt selbst mit und sieht damit aus wie unter Linux. Vorher nahm er die Systemschrift, und die ist in Wine pixelig.
+- **Windows: Vollbild:** In Wine blieb das Bild beim Wechsel ins Vollbild klein stehen und der Rest schwarz. Das Fenster wird dort jetzt anders gezeichnet.
+- **Windows: kein schwarzes Fenster mehr beim Anmelden:** Die bunten Emojis bringt der Launcher jetzt selbst mit. In Wine stürzte die Seite „Anmeldung läuft“ ab. Stürzt doch einmal eine Seite ab, lädt sie sich neu. Für Browser und Spiel verlässt der Launcher in Wine nur das Vollbild, statt sich zu minimieren.
+- **Windows: kleineres Setup:** 94 statt 188 MB. Große Originalbilder und Sprachdateien, die nie benutzt wurden, sind weg. Nach der Installation bleibt keine Kopie des Setups mehr im Benutzerordner.
+- **Alles in jeder Version:** Was unten steht, geht mit Fabric in jeder Version von 1.20.1 bis 26.4.1.
+- **Cosmetics:** Die Capes-Mod steckt jetzt in der Shadow-Client-Mod. Im Mod-Menü gibt es einen Eintrag „Cosmetics“: Cape im Spiel aussuchen und wechseln, Capes anderer Spieler an/aus, wehende Capes und Wind.
+- **Cape und Elytra:** Beim Gehen stechen die Füße nicht mehr durch Cape und Elytra. Der Stoff legt sich über die Beine und sinkt nach dem Stehenbleiben zurück.
+- **Cosmetics mit Tabs:** Im Launcher heißt der „Cape Manager“ jetzt „Cosmetics“. Im Launcher und im Mod-Menü gibt es dort die Tabs Cloaks, Accessoires und Auras.
+- **Sprache in der Mod:** Die Mod zeigt ihre Texte jetzt in der Sprache, die im Launcher eingestellt ist (alle 8 Sprachen). Nach dem Umstellen das Spiel neu starten. Minecrafts eigene Menüs richten sich weiter nach der Sprache in Minecraft.
+- **HUD bewegen ohne Kasten:** Der Hinweis in der Mitte des HUD-Editors ist weg. Zurücksetzen geht im Mod-Menü unter „Aussehen“.
+- **Cape sofort da:** Nach F5 ist das eigene Cape gleich zu sehen, auch ein animiertes. Vorher wurde es erst dann geladen.
+- **Mod-Menü blendet weich über:** Beim Wechseln von Tabs und Seiten hüpft der Inhalt nicht mehr.
+- **Cosmetics lädt schneller:** Die Bilder bleiben geladen, bis man das Mod-Menü schließt.
+- **Favoriten:** Rechtsklick auf ein Cape oder einen Schild gibt ihm ein kleines Herz und stellt es ganz nach vorne. Launcher und Mod benutzen dieselbe Liste.
+- **Schilde:** Neuer Tab zwischen Cloaks und Accessoires. Eigene Bilder oder GIFs im Launcher hinzufügen, im Launcher oder im Spiel auswählen. Nur man selbst sieht sie.
+- **Module sofort da:** Beim Betreten einer Welt und beim Wechsel in Nether oder End stehen alle Module schon im ersten Bild an ihrem Platz. Der Ladebildschirm wartet dafür kurz auf sie, höchstens 3 Sekunden.
+- **Flüssigere Anzeige:** Abklingzeiten und Punkte auf der Minimap laufen gleichmäßig, Hintergründe der Module fehlen nach F3 oder einem Menü nicht mehr für ein Bild. Die Unschärfe hinter Menüs blendet weich ein und wird nicht mehr bei jedem Öffnen neu geladen.
+- **Weniger Last:** Systemwerte, Musik, Lichtanzeige, Wegpunkte, 3D-Skins und Paketanzeige rechnen seltener oder verteilt.
+- **Galerie repariert:** Nach „Löschen“ und „Abbrechen“ bleibt das Bild nicht mehr leer.
+- **Startpositionen:** Minimap, Uhr, Systemwerte und andere Module liegen ab Werk nicht mehr übereinander. Selbst verschobene Module bleiben, wo sie sind.
+- **Mehr FPS:** Module, Menüs, wehende Capes und 3D-Skins werden gesammelt gezeichnet statt Ecke für Ecke, auch zusammen mit Sodium. 3D-Skins bestehen aus viel weniger Flächen und sehen gleich aus.
+- **Launcher ruht beim Spielen:** Solange ein Spiel läuft und der Launcher nicht im Vordergrund ist, stehen alle Animationen still, auch wenn sich das Fenster nicht minimieren lässt.
+- **Auras:** 10 Effekte um den Spieler: Flammen, Seelenfeuer, dunkler Rauch, magischer Kreis, Blitze, Sterne, Herzen, Kirschblüten, Schnee und Glühwürmchen.
+- **Name über dem Hut:** Der eigene Name rutscht höher, wenn man einen hohen Hut trägt.
+- **Schilde, Accessoires und Auras für alle:** Neue Teile kommen direkt vom Server, ohne Update. Aussuchen kann man sie im Launcher oder im Spiel unter „Cosmetics“, und alle mit Shadow Client sehen sie. Von den Accessoires geht je eins für Kopf, Gesicht und Rücken gleichzeitig. Eigene Schild-Bilder gehen weiterhin, die sieht nur man selbst.
+- **3D-Schilde:** Schilde können jetzt eigene 3D-Modelle sein, nicht nur Bilder auf dem normalen Schild. Alle mit Shadow Client sehen sie.
+- **Animierte Accessoires und Schilde:** Flügel schlagen, Heiligenscheine schweben, Schilde drehen sich. Auch Animationen aus der Modelldatei und bewegte Oberflächen gehen. Im Launcher steht „3D“ und „Animiert“ dabei.

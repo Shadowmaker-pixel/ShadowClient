@@ -1,0 +1,328 @@
+/* Premium-Ebene: überschreibt nur Optik. Zum Zurücksetzen den <link> in index.html entfernen. */
+.screen:not(#menuScreen),.acct-menu,.notif-menu{--text-dim:#7f879b;--text-mid:#b3bacb}
+
+:root{--ui-font:system-ui,"Segoe UI",Roboto,sans-serif}
+:root.windows{--ui-font:"Shadow Sans","Shadow Emoji","Segoe UI",sans-serif}
+.windows :is(code,pre){font-family:monospace,"Shadow Emoji"}
+
+/* Glitches: keine skalierten/geblurrten Ebenen, nur sanftes Ein-/Ausblenden */
+.side-btn,.login-btn,.play-btn,.instance-card,.player-head,.gear-btn,.mod-row-icon,.mods-search-wrap,.skin-mc-btn,.logout-btn,.skin-drop-zone,.version-container,.settings-panel{transform:none;backface-visibility:visible}
+.screen.active{will-change:auto!important}
+.instance-card:hover,.gear-btn:hover{transform:none}
+:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* Einheitliches Design für alle Seiten außer dem Startscreen */
+.set-label,.settings-tab-btn,.settings-title,.lang-btn,.mode-btn,.mgr-title,.mgr-input-label,.skin-list-title,.skin-variant-label,.skin-save-btn,.skin-apply-btn,.skin-mc-btn{text-transform:none!important;letter-spacing:0!important}
+.settings-title,.mgr-title{font-size:26px!important;font-weight:800}
+.settings-title::before{display:none}
+.settings-tab-btn,.mode-btn{font-size:14px!important;border-radius:10px!important}
+.settings-panel,.mgr-card,.version-container{background:rgb(var(--panel-rgb)/.82)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:16px!important;box-shadow:0 18px 50px rgba(0,0,0,.35)!important}
+.set-row{padding-top:18px!important;padding-bottom:18px!important}
+.set-label{font-size:15px!important;font-weight:600}
+.set-desc{font-size:13px!important;line-height:1.5;color:var(--text-mid)!important;max-width:62ch}
+.lang-btn{font-size:13px!important}
+.mm-btn,.skin-save-btn,.skin-apply-btn,.skin-mc-btn,.cape-refresh-btn{border-radius:10px!important;transition:filter .15s,background .15s}
+.mm-btn:hover,.skin-save-btn:hover,.skin-apply-btn:hover,.skin-mc-btn:hover,.cape-refresh-btn:hover{transform:none!important;filter:brightness(1.12)}
+.skin-input,.mm-instance-search input{border-radius:10px!important;font-size:14px}
+.skin-drop-zone{border-radius:14px!important}
+.mm-instance-list-title{color:var(--text-mid)}
+
+/* Flackern: hinter der Mod-Seite darf nichts Animiertes durchscheinen; keine Live-Blurs, kein 3D-Kippen */
+#managerScreen.mm-screen.mm-screen{background:transparent!important}
+.sc-modal-overlay.sc-modal-overlay,.lc-overlay.lc-overlay,.mm-toast.mm-toast,.mm-dropover.mm-dropover{backdrop-filter:none!important}
+#managerScreen#managerScreen .mm-instance-card:not(.hero):hover{transform:none!important}
+
+/* Symmetrie: gleicher Abstand links und rechts */
+#managerScreen#managerScreen .mm-instance-toolbar{width:100%!important}
+#capeScreen .mgr-right .mgr-head{margin-right:44px!important;padding-right:0!important;width:auto!important;align-self:stretch}
+
+/* Bewegung: eine Kurve, drei Tempi, kein Nachfedern */
+:root{--ease-spring:cubic-bezier(.22,.8,.24,1);--ease-out:cubic-bezier(.22,.8,.24,1);--fast:.16s;--mid:.28s;--theme-transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+@media (prefers-reduced-motion:no-preference){
+body:not(.performance-mode) :is(button,.side-btn,.side-btn svg,.theme-card,.mm-instance-card,.sc-curated-card,.player-box,.skin-drop-zone,input){transition:background-color var(--fast) var(--ease-out),border-color var(--fast) var(--ease-out),color var(--fast) var(--ease-out),fill var(--fast) var(--ease-out),box-shadow var(--fast) var(--ease-out),opacity var(--fast) var(--ease-out),filter var(--fast) var(--ease-out),transform var(--fast) var(--ease-out),scale var(--fast) var(--ease-out)!important}
+body:not(.performance-mode):not(.sub-page) button:not(:disabled):active{scale:.97}
+body:not(.performance-mode) .mm-switch span{transition:transform var(--mid) var(--ease-out)!important}
+body:not(.performance-mode) .screen.active{transition:opacity .17s ease-out!important}
+body:not(.performance-mode) .screen.active.screen-entering{transform:none!important;transition:none!important}
+body:not(.performance-mode) :is(.acct-menu,.notif-menu){transition:opacity var(--fast) var(--ease-out),transform var(--fast) var(--ease-out)!important}
+body:not(.performance-mode) :is(.sc-modal,#scModalRoot#scModalRoot .sc-modal.np-modal){animation:pmIn var(--mid) var(--ease-out) both!important}
+}
+@keyframes pmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Einstellungen: aufgeräumt wie eine normale System-App */
+#settingsScreen.active{position:absolute!important;inset:0;width:100%!important;max-width:none!important;display:block!important;overflow-y:auto;z-index:4;font-family:var(--ui-font)}
+#settingsScreen *:not(#settingsTab-themes *){font-family:inherit!important;letter-spacing:0!important;text-transform:none!important;text-shadow:none!important}
+#settingsScreen .settings-screen{display:grid!important;grid-template-columns:200px minmax(0,720px);grid-template-rows:auto auto 1fr;justify-content:center;align-content:start;column-gap:40px;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:32px 32px 56px!important;margin:0!important;box-sizing:border-box}
+#settingsScreen .settings-header{grid-column:1;grid-row:1;margin:0 0 18px!important;padding:0!important;border:0!important}
+#settingsScreen .settings-title{color:#fff!important;font-size:24px!important;padding:0 14px!important}
+#settingsScreen .settings-tab-nav{grid-column:1;grid-row:2;display:flex!important;flex-direction:column;align-items:stretch;gap:4px;border:0!important;margin:0!important;padding:0!important;position:sticky;top:24px;align-self:start}
+#settingsScreen .settings-tab-btn{text-align:left;width:100%;padding:11px 14px!important;border:0!important;background:transparent;color:#b9bdca!important}
+#settingsScreen .settings-tab-btn:hover{background:#1b1d26;color:#fff!important}
+#settingsScreen .settings-tab-btn.active{background:#262936!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--accent)!important}
+#settingsScreen .settings-content-tab{grid-column:2;grid-row:1/span 3;min-width:0;margin:0!important}
+#settingsScreen .settings-panel{background:#191a24!important;border:1px solid #2b2c3a!important;box-shadow:none!important;padding:4px 24px!important;margin:0 0 16px!important;width:100%!important;max-width:none!important}
+#settingsScreen .set-row{gap:24px;border-color:#272a35!important;min-height:74px}
+#settingsScreen .set-label{color:#fff!important}
+#settingsScreen .set-desc{color:#a7abb9!important}
+#settingsScreen .set-row:has(.lang-picker){flex-direction:column;align-items:stretch}
+#settingsScreen .lang-picker{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:none!important;background:none!important;border:0!important;padding:0!important}
+#settingsScreen .lang-btn{padding:10px!important;background:#21222e!important;border:1px solid #2d303d!important;border-radius:9px!important}
+#settingsScreen .lang-btn.active{border-color:var(--accent)!important;background:#2a2d3b!important;color:#fff!important}
+#settingsScreen .mm-switch{width:48px;height:28px;border-radius:20px}
+#settingsScreen .mm-switch span{width:22px;height:22px}
+#settingsScreen .mm-switch.on span{transform:translateX(20px)}
+#settingsScreen :is(.mm-btn){min-height:38px;padding:8px 16px!important;font-size:13px!important;white-space:nowrap}
+@media (max-width:860px){#settingsScreen .settings-screen{display:block!important}#settingsScreen .settings-tab-nav{flex-direction:row;position:static;margin-bottom:16px!important}}
+
+/* Animierter Hintergrund nur noch auf dem Startscreen: alle Unterseiten gleich und deckend */
+#skinScreen.active,#capeScreen.active,#instancesScreen.active{position:absolute!important;inset:0;width:100%!important;max-width:none!important;height:100%!important;justify-content:center;background:transparent!important;z-index:4}
+#skinScreen .mgr-card.mgr-card,#capeScreen .mgr-card.mgr-card{background:transparent!important;box-shadow:none!important;border-radius:0!important;border-width:0!important}
+#skinScreen .mgr-card.mgr-left,#capeScreen .mgr-card.mgr-left{border-right-width:1px!important}
+#instancesScreen .version-container{background:#191a24!important}
+
+/* Hintergrund der Unterseiten: liegt fest zwischen Startseiten-Hintergrund und Inhalt und blendet weich über,
+   statt in einem Bild von Lila auf Grau zu springen. Der Lila-Schimmer der Startseite bleibt leicht erhalten. */
+#pageBackdrop{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:#0f1018;
+background:radial-gradient(1000px 640px at 88% -12%,rgb(var(--accent-rgb)/calc(.06*var(--glow,1))),transparent 62%),radial-gradient(800px 560px at -8% 112%,rgb(var(--accent-rgb)/calc(.05*var(--glow,1))),transparent 60%),color-mix(in srgb,#0d0e15 96%,var(--accent))}
+body.sub-page #pageBackdrop{opacity:1}
+body.sub-page.grid-on::after{opacity:0!important}
+@media (prefers-reduced-motion:no-preference){
+body:not(.performance-mode) #pageBackdrop{transition:opacity .17s ease-out}
+body.grid-on:not(.performance-mode)::after{transition:opacity .17s ease-out}
+}
+
+/* v1.6.19 – Feinschliff bei gleichem Layout */
+/* Fenster schließen weich statt schlagartig zu verschwinden */
+#scModalRoot .sc-modal-overlay.sc-closing{pointer-events:none;animation:none!important;opacity:0;transition:opacity .14s ease-out}
+#scModalRoot#scModalRoot .sc-modal-overlay.sc-closing .sc-modal{animation:none!important;transform:translateY(6px) scale(.985);transition:transform .14s ease-out}
+/* Mod-Werkzeugleiste: Suchfeld genauso hoch wie die Knöpfe daneben */
+#managerScreen#managerScreen .mm-detail-view .mm-search input{height:44px!important;box-sizing:border-box}
+/* „· ● In Verwendung“: Punkt klebte am Trennzeichen */
+#managerScreen#managerScreen .hero .mm-instance-card-version .mm-instance-running::before{margin-left:4px}
+/* Vorgefertigte Modpacks in der Übersicht */
+#managerScreen #mmPrebuiltSec .sc-curated-grid{margin-top:14px}
+/* Java-Seite: Statuszeile bündig mit dem Text darüber */
+#settingsTab-java .set-row,#settingsTab-java .settings-panel>*{padding-left:0!important;padding-right:0!important}
+/* Zahlen springen beim Hochzählen nicht hin und her */
+.install-bar-percent,.ram-value,#hyPct{font-variant-numeric:tabular-nums}
+/* Unterseiten scrollen ohne die Seite dahinter mitzuziehen */
+#settingsScreen,.mm-list,.version-grid{overscroll-behavior:contain}
+
+/* ═══ v1.6.20 – ein ruhiger, einheitlicher Look für Minecraft und Hytale ═══
+   Eine Schrift, eine Akzentfarbe, neutrale Flächen. Keine Verläufe, kein Leuchten, keine gesperrten Großbuchstaben. */
+body{--accent2:var(--accent)!important;--accent3:var(--accent)!important;--accent3-rgb:var(--accent-rgb)!important;--card:#191a24;--card-2:#21222e;--line:#2b2c3a}
+body,body *:not(code,pre,.lc-code,.sv-console,.sv-console *,.sc-cmd-text,.brand-btn-s,.hy-tile span,.logo,.logo *){font-family:var(--ui-font)!important;letter-spacing:normal!important;text-transform:none!important;text-shadow:none!important}
+
+/* Akzentflächen: eine Farbe, lesbare Schrift */
+.play-btn.play-btn,.hy-page.hy-page .hy-play,.login-btn.login-btn,.mm-btn-primary.mm-btn-primary,.sc-btn-primary.sc-btn-primary,.skin-apply-btn.skin-apply-btn,.skin-mc-btn.skin-mc-btn,
+#managerScreen#managerScreen :is(.mm-instance-create,.mm-instance-open,#mmUseBtn),#scModalRoot#scModalRoot .np-modal .sc-btn-primary,.hy-page.hy-page .hy-vbtn.primary,.hy-avatar.hy-avatar{background:var(--accent-fill)!important;color:var(--on-accent)!important;border-color:transparent!important;box-shadow:none!important}
+:is(.play-btn,.hy-play,.login-btn,.mm-btn-primary,.sc-btn-primary,.mm-instance-create,.mm-instance-open,.hy-vbtn.primary) svg{fill:currentColor!important;color:inherit!important}
+.play-btn.play-btn,.hy-page.hy-page .hy-center .hy-play,.hy-page.hy-page .hy-login .hy-play{font-size:20px!important;font-weight:700!important;border-radius:10px!important}
+.play-btn.play-btn{min-width:250px;min-height:62px}
+.play-btn.play-btn:disabled{background:var(--card-2)!important;color:#8b90a0!important;opacity:1!important}
+.hy-page.hy-page .hy-play.progress{background:var(--card-2)!important;color:#fff!important}
+.hy-page.hy-page .hy-play.progress .hy-fill{background:rgb(var(--accent-rgb)/.45)!important;box-shadow:none!important}
+.brand-btn.brand-btn,.hy-page.hy-page .hy-tile,.logo.logo::before{background:var(--accent-fill)!important;border-color:transparent!important;box-shadow:none!important}
+.brand-btn .brand-btn-s,.hy-page .hy-tile span,.logo.logo{color:var(--on-accent)!important;text-shadow:none!important}
+
+/* Navigation: beide Seiten identisch */
+.side-btn.side-btn,.hy-page.hy-page .hy-nav-btn{font-size:14px!important;font-weight:600!important}
+.side-btn.side-btn.active-nav,.hy-page.hy-page .hy-nav-btn.active{background:rgb(255 255 255/.06)!important}
+.side-btn::after,.hy-page.hy-page .hy-nav-btn.active::after{box-shadow:none!important}
+
+/* Hytale: ruhiger Hintergrund statt Farbwolke, Karten wie im übrigen Launcher */
+.hy-bg.hy-bg::before{background:none!important}
+#edgePlaceholder#edgePlaceholder .ep-bg{background:linear-gradient(rgb(255 255 255/.03) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgb(255 255 255/.03) 1px,transparent 1px) 0 0/56px 56px}
+body:not(.grid-on) #edgePlaceholder .ep-bg{background:none!important}
+.hy-bg .hy-spark{display:none!important}
+.hy-page .hy-list-title h2{font-size:24px!important;font-weight:700!important}
+.hy-page.hy-page .hy-vcard{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px;box-shadow:none!important;transform:none!important}
+.hy-page.hy-page .hy-vcard::before{display:none}
+.hy-page.hy-page .hy-vcard:hover{border-color:#3a3e4d!important}
+.hy-page.hy-page .hy-vcard.active{border-color:var(--accent)!important}
+.hy-page.hy-page .hy-vcard.featured .hy-vname{font-size:40px;font-weight:700}
+.hy-page.hy-page :is(.hy-vtag,.hy-vtag.new){padding:0;background:none;color:#a7abb9;font-size:13px;font-weight:500}
+.hy-page.hy-page .hy-vstate{font-size:13px;font-weight:500}
+.hy-page.hy-page .hy-vstate i{box-shadow:none!important}
+.hy-page.hy-page .hy-hint{color:#a7abb9;font-size:14px}
+
+/* Versionen, Server, Fenster: neutrale Flächen */
+.mode-btn.active::after,.skin-entry::before{box-shadow:none!important}
+#serverScreen#serverScreen .mm-card{background-image:none!important;background:var(--card)!important;border-color:var(--line)!important}
+.sc-modal.sc-modal,.theme-wizard-modal.theme-wizard-modal{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:0 24px 70px rgba(0,0,0,.5)!important}
+.theme-wizard-overlay.theme-wizard-overlay{backdrop-filter:none!important}
+.theme-wizard-close:hover{transform:none!important}
+.theme-wizard-header{align-items:center!important}
+
+/* Einstellungen → Themes: schlichte Liste statt zwölf bunter Vorschaukarten */
+#settingsTab-themes .themes-header{margin-bottom:14px}
+#settingsTab-themes .themes-header .set-label{font-size:18px!important;font-weight:700}
+#settingsScreen #createThemeBtn{background:var(--card-2)!important;border:1px solid var(--line)!important;color:#fff!important}
+#settingsTab-themes .themes-grid{gap:8px}
+#settingsTab-themes .theme-card{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px!important;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important;transform:none!important}
+#settingsTab-themes .theme-card::before{display:none!important}
+#settingsTab-themes .theme-card:hover{background:var(--card-2)!important}
+#settingsTab-themes .theme-card.active-theme{background:#2a2d3b!important;border-color:var(--accent)!important}
+.theme-swatch{flex:0 0 auto;width:18px;height:18px;border-radius:5px;background:var(--tc-accent)}
+#settingsTab-themes .theme-card-name{flex:1;font-size:14px;font-weight:600;color:#d5d8e2}
+#settingsTab-themes .active-theme .theme-card-name{color:#fff}
+#settingsTab-themes .theme-card-check{width:auto;height:auto;border:0;background:none!important;box-shadow:none!important;color:var(--accent)!important;font-size:14px}
+#settingsScreen#settingsScreen .theme-effects-section{margin:16px 0 0;padding:20px 24px 8px;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px;box-shadow:none!important}
+#settingsTab-themes .theme-effects-heading{margin-bottom:16px}
+#settingsTab-themes .theme-effects-heading h3{margin:0 0 4px;font-size:18px;font-weight:700}
+#settingsTab-themes .theme-effects-heading p{font-size:13px;color:#a7abb9}
+#settingsTab-themes .theme-effects-tabs{gap:8px;margin-bottom:8px}
+#settingsTab-themes .effect-tab-btn{min-height:40px;padding:8px 6px;background:var(--card-2)!important;border:1px solid #2d303d!important;border-radius:9px;color:#b9bdca;font-size:13px;font-weight:600;box-shadow:none!important;transform:none}
+#settingsTab-themes .effect-tab-btn:hover{color:#fff;background:#262936!important}
+#settingsTab-themes .effect-tab-btn.active{color:#fff;background:#2a2d3b!important;border-color:var(--accent)!important}
+#settingsTab-themes .effect-color-row{border-color:#272a35!important;min-height:66px}
+#settingsTab-themes .effect-color-value{font-size:13px;font-weight:500;color:#a7abb9;font-variant-numeric:tabular-nums}
+#settingsTab-themes .effect-color-change{height:38px;padding:0 16px;background:var(--card-2)!important;border:1px solid var(--line)!important;border-radius:9px;color:#fff;font-size:13px;font-weight:600;box-shadow:none!important}
+#settingsTab-themes .theme-effects-footnote{margin:6px 0 14px;font-size:12px;line-height:1.5;color:#8b90a0}
+.ram-slider.ram-slider::-webkit-slider-thumb{box-shadow:none!important}
+#serverScreen .mm-card::before,#serverScreen .mm-card::after{display:none!important}
+.mode-btn.mode-btn:not(.active){color:#a7abb9!important}
+#managerScreen .mm-instance-search input{font-size:13.5px!important}
+/* Theme-Assistent: die ganze Fläche ist klickbar, das rohe Dateifeld ist überflüssig */
+.theme-background-icon,.theme-background-picker input[type=file]{display:none!important}
+
+/* ═══ v1.6.21 ═══ Shadow-Theme: Verlauf Lila -> Hellblau/Türkis auf Logo und Hauptknöpfen */
+body{--accent-fill:var(--accent)}
+body.shadow-gradient{--accent-fill:linear-gradient(105deg,#a78bfa 0%,#7fb2fb 58%,#5fd9e6 100%)}
+body.shadow-gradient :is(.logo.logo,.brand-btn .brand-btn-s,.hy-page .hy-tile span){color:#fff!important}
+
+/* Lesbarkeit: nichts mehr unter 11 px, Beschreibungen hell genug */
+.play-meta .pm-label,.instance-card>div:last-child{font-size:11px!important}
+.sv-sw .sv-sw-desc{font-size:12px!important;line-height:1.35;color:#a7abb9!important}
+.player-caret,.close-btn{color:#a7abb9!important}
+#managerScreen#managerScreen :is(.sc-curated-tags span,.sc-curated-format,.mm-tag,.mm-tab #mmInstalledCount){font-size:11px!important}
+#managerScreen#managerScreen :is(.sc-curated-desc,.mm-row-sub){font-size:12px!important}
+#managerScreen#managerScreen .mm-chip{font-size:12px!important}
+/* Kategorien brechen um, statt im kleinen Fenster aus dem Bild zu laufen */
+#managerScreen#managerScreen .mm-catrow{flex-wrap:wrap!important;overflow:visible!important;width:auto!important;row-gap:6px}
+/* Listenzeilen wachsen mit ihrem Inhalt: Modpacks liefen über den Rahmen hinaus */
+#managerScreen#managerScreen .mm-row{flex:0 0 auto;height:auto;min-height:63px}
+/* Neuer Server: alle vier Felder in einer Reihe */
+.sv-modal-grid.sv-modal-grid-4{grid-template-columns:1.5fr 1.2fr 1fr .9fr!important}
+.sv-check input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.sv-check{align-items:center!important}
+
+/* ═══ v1.6.23 ═══ Knöpfe und Karten bleiben unter der Maus stehen: Anheben beim Drüberfahren ließ sie am Rand
+   flackern und beim Klick springen. Rückmeldung geben Farbe und ein leichtes Eindrücken (scale). */
+body button:hover,body button:active,
+body :is(.side-btn,.instance-card,.mm-instance-card,.mm-row,.mm-pcard,.sc-curated-card,.skin-entry,.cape-entry,.skin-drop-zone,.theme-card,.login-choice,.lang-card,.play-meta,.hy-row,.hy-vcard,.hy-tile):is(:hover,:active){transform:none!important}
+/* Beim Zurückgehen fliegt genau ein S: der Zurück-Knopf der Hytale-Seite verschwindet dafür sofort. */
+.ep-closing .hy-tile{visibility:hidden!important}
+
+/* ═══ v1.6.28 ═══ Farbverlauf reicht bis unter den Rand. Vorher begann er unter der durchsichtigen Randlinie von vorn:
+   türkiser Strich links, lila Strich rechts. */
+/* :is(#…) hebt nur den Vorrang an, damit auch Regeln mit "background:… !important" übertroffen werden */
+:is(*,#_a#_b#_c),:is(*,#_a#_b#_c)::before,:is(*,#_a#_b#_c)::after{background-origin:border-box!important}
+/* Glanz auf dem S: ohne Wiederholung, sonst klebt ein heller Fleck dauerhaft in der Ecke */
+.brand-btn.brand-btn::before{inset:-1px;background-repeat:no-repeat}
+/* Strich unter dem aktiven Tab wächst aus der Mitte, statt aufzuploppen */
+@media (prefers-reduced-motion:no-preference){
+body:not(.performance-mode) .side-btn.active-nav::after{animation:navLine .34s cubic-bezier(.16,1,.3,1) both}
+}
+@keyframes navLine{from{opacity:0;scale:.3 1}to{opacity:1;scale:1 1}}
+
+/* ═══ v1.6.50 ═══ Einstellungen und Lesbarkeit */
+/* Regler: 24 px hohe Klickfläche, sichtbar bleibt die schmale Leiste */
+.ram-slider.ram-slider{height:24px;background:none!important}
+.ram-slider.ram-slider::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(to right,var(--accent),var(--accent2) var(--stop),rgba(255,255,255,.1) var(--stop))}
+.ram-slider.ram-slider::-webkit-slider-thumb{margin-top:calc((6px - var(--thumb))/2)}
+#settingsTab-memory .settings-panel{padding:22px 24px 20px!important}
+#settingsTab-memory .ram-label-row{gap:24px;align-items:flex-start;margin-bottom:14px}
+#settingsTab-memory .ram-value{flex:0 0 auto}
+#settingsTab-memory .ram-slider-wrap{margin-bottom:0}
+.ram-hint{margin-top:12px;padding-top:14px;border-top:1px solid #272a35}
+#settingsScreen .settings-title{overflow:visible}
+#settingsScreen .set-desc.warn{color:#ffb86b!important}
+#settingsTab-java .settings-panel{padding:4px 24px 18px!important}
+#settingsTab-java .java-path-display{max-width:none;margin:14px 0 0;padding:10px 12px!important;font-size:12px}
+#settingsTab-java .java-hint{margin-top:14px}
+#settingsTab-java .java-seg{flex:0 0 auto}
+#settingsTab-java .java-seg button{white-space:nowrap}
+#settingsTab-themes .theme-effects-footnote{margin:14px 0 12px}
+#settingsScreen#settingsScreen .appearance-section{padding-bottom:14px}
+.theme-wizard-step-label{font-size:13px;letter-spacing:.5px;color:#a7abb9}
+.theme-wizard-error{font-size:13px}
+.acct-letter{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#14121f;font-weight:700;font-size:16px}
+.play-meta .pm-label{color:#a7abb9}
+.play-meta .pm-arrow{opacity:.8}
+#languageScreen .lang-card-code{font-size:11px;color:rgb(255 255 255/.62)}
+#loginScreen .lc-sub{margin:0;max-width:none;text-align:left;color:rgb(255 255 255/.62)}
+/* Installierte Mods: Paket-Zeilen nie zusammenquetschen */
+#managerScreen .mm-pack{flex-shrink:0}
+/* Versionsnummer liegt in kleinen Fenstern nicht mehr über dem Inhalt */
+@media (max-width:1000px){body.sub-page .app-version-label{display:none}}
+/* Skin- und Cape-Seite in kleinen oder stark vergrößerten Fenstern */
+#skinScreen .skin-variant-btn{white-space:nowrap}
+@media (max-height:700px){#skinScreen#skinScreen .mgr-stage,#capeScreen#capeScreen .mgr-stage{min-height:200px;padding-top:8px}#skinScreen .mgr-stage .skin-preview-img{max-height:190px}}
+@media (max-width:1100px){#skinScreen#skinScreen .mgr-left .mgr-head,#capeScreen#capeScreen .mgr-left .mgr-head{padding-left:20px;padding-right:20px}#skinScreen#skinScreen .mgr-body,#capeScreen#capeScreen .mgr-body{padding-left:20px;padding-right:20px}#skinScreen#skinScreen .skin-variant-btn{padding:8px 10px}}
+@media (max-width:760px){#skinScreen#skinScreen .mgr-shell,#capeScreen#capeScreen .mgr-shell{display:block;height:100%;max-height:100%;overflow-y:auto}#skinScreen#skinScreen .mgr-card.mgr-card,#capeScreen#capeScreen .mgr-card.mgr-card{height:auto;min-height:min-content;overflow:visible}#skinScreen#skinScreen .mgr-body,#capeScreen#capeScreen .mgr-body{flex:none;overflow:visible}#skinScreen#skinScreen .mgr-right .mgr-head,#capeScreen#capeScreen .mgr-right .mgr-head{padding-left:20px;padding-right:20px}#skinScreen#skinScreen .mgr-stage:has(.skin-preview-img:not([src])),#skinScreen#skinScreen .mgr-stage:has(.skin-preview-img[src=""]){min-height:60px}#skinScreen#skinScreen .mgr-add{padding-left:20px;padding-right:20px}
+#settingsTab-java .set-row{flex-direction:column;align-items:stretch}#settingsTab-java .java-seg button{white-space:normal;flex:1}}
+.ram-hint.ram-hint,.java-hint.java-hint{max-width:none}
+.theme-background-resolution small{font-size:12px!important;color:#a7abb9!important}
+.theme-background-note{font-size:12px!important;color:#a7abb9!important}
+
+/* v1.6.51: Startseiten-Raster auf Unterseiten nach dem Überblenden ganz ausblenden */
+body.sub-page.grid-on::after{visibility:hidden}
+@media (prefers-reduced-motion:no-preference){body.sub-page.grid-on:not(.performance-mode)::after{transition:opacity .17s ease-out,visibility 0s .17s}}
+
+/* v1.6.52: Kein Zoomen beim Klicken und kein Einblenden der Einstellungs-Tabs auf Unterseiten. Beides hat die Seite
+   bei jedem Klick in neue GPU-Ebenen zerlegt, dabei blitzten an Kanten einzelne Pixel auf. */
+body.sub-page .main::before{animation-play-state:paused;visibility:hidden;transition:visibility 0s .17s}
+/* v1.6.63: Zeichnet der Launcher ohne Grafikkarte, bleibt der große Farbschimmer stehen. Seine 22-Sekunden-Bewegung
+   ist kaum zu sehen, ließ aber dauernd das ganze Fenster neu zeichnen. */
+.soft-draw .main::before{animation:none!important}
+
+/* v1.6.56: Cape-Tabs (Minecraft Capes / Custom Capes) */
+#capeScreen [hidden]{display:none!important}
+#capeScreen#capeScreen .mgr-right .mgr-head{flex-wrap:wrap}
+.cape-tabs{display:flex;gap:6px;padding:4px;border-radius:14px;background:rgb(255 255 255/.045)}
+.cape-tab{padding:10px 18px;border:0;border-radius:10px;background:transparent;color:var(--text-mid);font:600 15px/1.2 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}
+.cape-tab:hover{color:#fff;background:rgb(255 255 255/.05)}
+.cape-tab.active{color:#fff;background:rgb(var(--accent-rgb)/.24)}
+.cape-tab:focus-visible,.cape-add:focus-visible,.cape-del:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cape-hint{padding:10px 44px 0;color:var(--text-mid);font-size:13px;line-height:1.5}
+#capeScreen.custom-tab #capeCanvas{display:block!important}
+#capeScreen.custom-tab :is(#capeNoPreview,#capeMcStatus),#capeScreen:not(.custom-tab) #capeCustomStatus{display:none!important}
+.cape-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:260px;padding:20px 16px;border:2px dashed rgb(var(--accent-rgb)/.4);border-radius:20px;background:rgb(var(--accent-rgb)/.05);color:#fff;font-family:inherit;cursor:pointer;text-align:center}
+.cape-add:hover,.cape-add.dragging{border-color:var(--accent);background:rgb(var(--accent-rgb)/.13)}
+.cape-add svg{width:34px;height:34px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+.cape-add b{font-size:16px}
+.cape-add span{color:var(--text-mid);font-size:13px;line-height:1.45}
+.cape-del{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:9px;background:rgb(0 0 0/.35);color:rgb(255 255 255/.7);font-size:13px;cursor:pointer}
+.cape-del:hover{background:rgb(244 63 94/.45);color:#fff}
+@media (max-width:1100px){.cape-tab{padding:9px 13px;font-size:14px}}
+@media (max-width:760px){.cape-hint{padding-left:20px;padding-right:20px}#capeScreen#capeScreen .cape-grid{padding-left:20px;padding-right:20px}}
+
+/* v1.6.60: Custom Capes in zwei Gruppen, animierte Capes */
+.cape-section{grid-column:1/-1;display:flex;flex-direction:column;gap:3px;padding-top:10px}
+#capeOwnSection{padding-top:26px}
+.cape-section b{font-size:17px;font-weight:600}
+.cape-section span,.cape-section-note{color:var(--text-mid);font-size:13px;line-height:1.5}
+.cape-section-note{grid-column:1/-1;padding:18px 0 8px}
+.cape-section-note[hidden]{display:none}
+.cape-moving{display:inline-block;margin-top:7px;padding:3px 9px;border-radius:8px;background:rgb(var(--accent-rgb)/.28);color:#fff;font-size:12px;line-height:1.4}
+
+/* Cosmetics: obere Tabs (Cloaks, Schilde, Accessoires, Auras), unter Cloaks die beiden Cape-Tabs */
+.cosmetic-panel{display:contents}
+.cape-subhead{display:flex;box-sizing:border-box;min-height:50px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px 44px 0}
+.cape-subtabs{padding:0;gap:4px;background:none}
+.cape-subtabs .cape-tab{padding:8px 14px;font-size:14px}
+.cape-subtabs .cape-tab.active{background:rgb(255 255 255/.09)}
+@media (max-width:760px){.cape-subhead{padding-left:20px;padding-right:20px}}
+
+/* Schilde und Favoriten */
+.cape-del{right:auto;left:10px}
+.cape-heart{position:absolute;top:14px;right:14px;z-index:2;width:20px;height:20px;fill:#ff5470;opacity:0;transition:opacity .18s;pointer-events:none}
+.cape-entry.favorite .cape-heart{opacity:1}
+.cape-entry.moved{animation:none!important}
+#capeScreen#capeScreen .shield-entry .cape-thumb{width:102px;height:187px}
+#shieldOwnSection{padding-top:26px}
+#capeScreen#capeScreen .look-entry .cape-thumb{width:150px;height:150px;background-color:transparent;background-size:contain;box-shadow:none;image-rendering:auto}

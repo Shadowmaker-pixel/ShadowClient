@@ -1,0 +1,125 @@
+{
+  "name": "shadow-client",
+  "version": "2.0.0",
+  "description": "Shadow Client Minecraft Launcher",
+  "main": "main.js",
+  "author": "ShadowGamerMC",
+  "scripts": {
+    "start": "node scripts/start-electron.js",
+    "build": "npm run build-linux",
+    "build-linux": "npm run build-shadow-connect && electron-builder --linux AppImage deb",
+    "build-deb": "npm run build-shadow-connect && electron-builder --linux deb",
+    "build-win": "node scripts/build-win.js",
+    "build-all": "npm run build-linux && npm run build-win",
+    "build-shadow-connect": "cc -Os -Wall -Wextra -static -s -o shadowclient-connect shadowclient-connect.c",
+    "repair-electron": "node scripts/repair-electron.js",
+    "postinstall": "node scripts/install-minecraft-artwork.js",
+    "prebuild": "node scripts/install-minecraft-artwork.js --required",
+    "prebuild-linux": "node scripts/install-minecraft-artwork.js --required",
+    "prebuild-win": "node scripts/install-minecraft-artwork.js --required"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.10",
+    "electron-log": "^5.1.7",
+    "form-data": "^4.0.0",
+    "minecraft-launcher-core": "^3.2.2",
+    "open": "^8.4.2",
+    "prismarine-auth": "^2.1.0"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3",
+    "resedit": "^1.7.2"
+  },
+  "build": {
+    "appId": "com.shadowclient.launcher",
+    "productName": "Shadow Client",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "backgrounds/**/*",
+      "!client${/*}",
+      "!fontconfig${/*}",
+      "!shadowclient-connect",
+      "!PATCH-NOTES*.md",
+      "!backgrounds/artwork${/*}",
+      "!app-icon/icon.icns",
+      "!scripts${/*}",
+      "!build.json"
+    ],
+    "electronLanguages": ["en-US", "de", "es", "es-419", "fr", "it", "pl", "ru", "uk"],
+    "protocols": [
+      {
+        "name": "Shadow Client Link",
+        "schemes": [
+          "shadow"
+        ]
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "maintainer": "ShadowGamerMC",
+      "executableName": "shadow-client",
+      "mimeTypes": [
+        "x-scheme-handler/shadow"
+      ],
+      "icon": "app-icon/icon.png",
+      "extraResources": [
+        {
+          "from": "shadowclient-connect",
+          "to": "shadowclient-connect"
+        },
+        {
+          "from": "fontconfig",
+          "to": "fontconfig"
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "app-icon/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Shadow Client",
+      "differentialPackage": false,
+      "include": "scripts/installer.nsh",
+      "artifactName": "Shadow Client Setup ${version}.${ext}"
+    },
+    "extraResources": [
+      {
+        "from": "client",
+        "to": "client",
+        "filter": [
+          "*.jar"
+        ]
+      }
+    ],
+    "mac": {
+      "icon": "app-icon/icon.icns"
+    },
+    "asar": true,
+    "afterPack": "scripts/after-pack.js"
+  },
+  "homepage": "https://sh-update.lima-city.ch",
+  "allowScripts": {
+    "electron@28.3.3": true
+  }
+}
